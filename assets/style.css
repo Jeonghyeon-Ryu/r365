@@ -165,26 +165,13 @@ p { margin: 0; }
 
 /* Update band */
 .update-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
-.update-visual {
-  border-radius: var(--r-box); border: 1px solid var(--line);
-  background:
-    linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent) 10%, var(--surface)) 62%),
-    var(--surface);
-  min-height: 180px; display: flex; align-items: flex-end; padding: 22px;
-}
-@media (max-width: 960px) {
-  .update-visual { min-height: 0; padding: 0; border: 0; background: none; }
-}
-.ver-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 14px; border-radius: var(--r-ui);
-  background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 0.95rem;
-  box-shadow: 0 10px 24px -10px var(--accent);
-  animation: nudge 3.2s var(--ease) infinite;
+/* The real bottom-left corner of the R-365 window (status bar with the version label). */
+.update-shot { margin: 0; }
+.update-shot img {
+  width: 100%; max-width: 460px;
+  border-radius: var(--r-box); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
 .update-copy p { color: var(--muted); margin-top: 16px; max-width: 46ch; }
-@keyframes nudge { 0%, 70%, 100% { transform: translateY(0); } 80% { transform: translateY(-4px); } 90% { transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .ver-chip { animation: none; } }
 @media (max-width: 960px) { .update-grid { grid-template-columns: 1fr; gap: 28px; } }
 
 /* Install steps */

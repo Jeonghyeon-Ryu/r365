@@ -27,10 +27,6 @@
       });
       if (setup) document.querySelectorAll('[data-download]').forEach(function (el) { el.href = setup.browser_download_url; });
       if (zip) document.querySelectorAll('[data-portable]').forEach(function (el) { el.href = zip.browser_download_url; });
-      // The version chip shows the updater's first version (1.0.4) until a newer one is out.
-      var parts = version.split('.').map(Number);
-      var hasUpdater = parts.length === 3 && (parts[0] * 1e6 + parts[1] * 1e3 + parts[2]) >= 1000004;
-      if (hasUpdater) document.querySelectorAll('[data-version]').forEach(function (el) { el.textContent = version; });
       var line = document.querySelector('[data-release-line]');
       if (line && version) {
         var d = rel.published_at ? new Date(rel.published_at) : null;
